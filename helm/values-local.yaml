@@ -1,0 +1,6 @@
+image:
+  repository: 'generic-cronjob'
+  pullPolicy: Never
+  tag: test
+
+affinity: ""

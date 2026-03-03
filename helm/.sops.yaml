@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: .*secrets.yaml
+    encrypted_regex: (^value.*|^contents.*)
+    kms: arn:aws:kms:us-east-2:130525269254:key/fcbe37cd-68b1-45a8-9cb0-f0df1fffef19,arn:aws:kms:us-east-2:130525269254:key/e79c2cb2-9353-40c2-82f8-5e76d921089b

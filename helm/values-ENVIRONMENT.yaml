@@ -1,0 +1,54 @@
+name:   # TODO: Set name
+description:  # TODO: Set Description
+type: application
+version: 1.0.0  # TODO: Check latest version and set it here
+
+image:
+  # TODO: fill the image repository name
+  repository: '611854859268.dkr.ecr.us-east-2.amazonaws.com/data-squad-de-TODO'
+  pullPolicy: Always
+  tag: latest
+
+# TODO: Set the environment if needed
+#env:
+#  - name:
+#    value:
+
+# TODO: Set the egress if needed (Snowflake is enabled by default)
+#ciliumNetworkPolicy:
+#  # egress defines the rules for outbound traffic from your application.
+#  # Example how to define additional egress to several domains and ports
+#  egress:
+#    - domains:
+#        - sqs.us-east-2.amazonaws.com
+#        - sns.us-east-2.amazonaws.com
+#      ports:
+#        - port: "443"
+#          protocol: TCP
+#  # Example how to define additional egress if you want to define egress as it is defined in CiliumNetworkPolicy
+#  egress_config:
+#    - toFQDNs:
+#        - matchName: "dns.connect.to.com"
+#      toPorts:
+#        - ports:
+#            - port: "80"
+#              protocol: TCP
+
+## CRONJOBS
+cronjobs:
+  enabled: true
+  tasks:
+    - name:  # TODO: Set the name of a task
+      concurrencyPolicy: Forbid
+      schedule:  # TODO: Set the cron like scheduling
+      command:
+        - python
+      args:
+        - main.py
+      resources: {}
+        # limits:
+        #   cpu: 100m
+        #   memory: 128Mi
+        # requests:
+        #   cpu: 100m
+        #   memory: 128Mi
